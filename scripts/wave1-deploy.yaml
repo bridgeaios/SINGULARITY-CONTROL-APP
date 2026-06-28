@@ -1,0 +1,55 @@
+version: "3.9"
+services:
+  # WAVE 1: Scaling up Operations Copilot to Active cluster
+  cp-ops:
+    image: sovereign-node/copilot:v3.4.2
+    deploy:
+      replicas: 2
+    environment:
+      - COPILOT_ID=cp-ops
+      - COPILOT_MODE=ACTIVE
+      - HEMISYNC_OBSERVE_ONLY=false
+    networks:
+      - sovereign-net
+    depends_on:
+      - audit-ledger
+
+  # WAVE 1: Activating Strategy Copilot in Active cluster
+  cp-strategy:
+    image: sovereign-node/copilot:v3.4.2
+    deploy:
+      replicas: 1
+    environment:
+      - COPILOT_ID=cp-strategy
+      - COPILOT_MODE=ACTIVE
+      - FINANCIAL_AUTH=false
+    networks:
+      - sovereign-net
+    depends_on:
+      - audit-ledger
+
+  # Treasury Copilot remains in CANARY / strictly isolated scaled-down state until Wave 2
+  cp-treasury-canary:
+    image: sovereign-node/copilot:v3.4.2
+    deploy:
+      replicas: 1
+    environment:
+      - COPILOT_ID=cp-treasury
+      - COPILOT_MODE=CANARY
+      - BURN_CAP_ENFORCED=1750
+      - REQUIRE_AURORA_OVERSIGHT=true
+    networks:
+      - sovereign-net
+    depends_on:
+      - audit-ledger
+
+  audit-ledger:
+    image: sovereign-node/merkle-ledger:v3.4.2
+    deploy:
+      replicas: 3
+    networks:
+      - sovereign-net
+
+networks:
+  sovereign-net:
+    driver: bridge

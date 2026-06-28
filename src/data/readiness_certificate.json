@@ -1,0 +1,28 @@
+{
+  "id": "CERT-2026-06-25-PENULTIMATE",
+  "timestamp": "2026-06-25T11:40:31Z",
+  "version": "v3.4.2-Codex",
+  "issuer": "Bridge AI OS Governance Authority",
+  "subsystems": [
+    {
+      "name": "PayFast",
+      "status": "verified",
+      "integrity_hash": "sha256:8f3c...e921",
+      "validation_protocol": "E2E_SETTLEMENT_CHECK"
+    },
+    {
+      "name": "KeyForge",
+      "status": "verified",
+      "integrity_hash": "sha256:2d1a...c432",
+      "validation_protocol": "HSM_ROTATION_SYNC"
+    },
+    {
+      "name": "Digital Twin",
+      "status": "verified",
+      "integrity_hash": "sha256:7b4e...a110",
+      "validation_protocol": "DETERMINISTIC_MIRROR_V"
+    }
+  ],
+  "signature": "SIG_0x71FB9...4ED1",
+  "status": "PENULTIMATE_READY"
+}

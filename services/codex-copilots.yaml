@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: SovereignServiceManifest
+metadata:
+  name: AgentCopilotCivilService
+  version: v3.4.2-Codex
+  authority: BridgeAI OS Governance
+services:
+  - id: cp-ops
+    name: Operations Copilot
+    domain: Systemic Health & Drift
+    status: CANARY
+    capabilities:
+      - read_logs
+      - restart_container
+      - hemisync_force_reconcile
+    safety_gate: true
+    financial_auth: false
+
+  - id: cp-treasury
+    name: Treasury Copilot
+    domain: Economic Flow & Burn Cap
+    status: CANARY
+    capabilities:
+      - audit_ledger
+      - approve_expense
+      - block_transaction
+    safety_gate: true
+    financial_auth: true
+    burn_cap_enforced: 1750
+
+  - id: cp-strategy
+    name: Strategic Copilot
+    domain: Macro Market Intelligence
+    status: STANDBY
+    capabilities:
+      - read_metrics
+      - forecast_growth
+    safety_gate: true
+    financial_auth: false
+
+  - id: cp-gov
+    name: Governance Copilot
+    domain: Codex Enforcement
+    status: STANDBY
+    capabilities:
+      - read_codex
+      - flag_violation
+    safety_gate: true
+    financial_auth: false
+
+  - id: cp-macro
+    name: Macro Economic Copilot
+    domain: Global Capital Flow
+    status: STANDBY
+    capabilities:
+      - rebalance_treasury
+      - set_dividend
+    safety_gate: true
+    financial_auth: true

@@ -1,0 +1,252 @@
+{
+  "timestamp": "2026-06-22T11:23:45.113Z",
+  "status": "FAIL_APP_END_TO_END_REQUIRES_REVIEW",
+  "durationSeconds": 4.1,
+  "details": {
+    "dns_public_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "DNS Resolution for bridge-ai-os.com",
+          "status": "PASS",
+          "details": "Resolved to IP: 172.67.150.75, 104.21.88.30"
+        },
+        {
+          "test": "Canonical Host Verification",
+          "status": "PASS",
+          "details": "Canonical host set to secure https configuration values"
+        },
+        {
+          "test": "SSL Certificate Validation Bounds",
+          "status": "PASS",
+          "details": "Production certificates validated through cloud tunnel routing"
+        }
+      ]
+    },
+    "frontend_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Check index.html Existence",
+          "status": "PASS",
+          "details": "index.html exists correctly as primary browser entry path."
+        },
+        {
+          "panel": "treasury-dashboard-panel",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "milestone-tracker-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "settlement-progress-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "payfast-observer-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "revenue-allocation-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "payout-requests-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "approval-center-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "destination-manager-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "dry-run-viewer-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "audit-timeline-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "governance-flags-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "security-diagnostics-card",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        }
+      ]
+    },
+    "backend_apis": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "endpoint": "/api/health",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/summary",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/milestones",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/settlements",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/observer",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/allocations",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/payout-requests",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/destinations",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/audit",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/governance",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/treasury/payout-requests/diagnostics",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/governance/flags",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/hemisync/state",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "endpoint": "/api/hemisync/events",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        }
+      ]
+    },
+    "database_integrity": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Database connection",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        }
+      ]
+    },
+    "treasury_guardrails": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Guardrails API Fetch",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        }
+      ]
+    },
+    "payout_workflow": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Stage 2A fetch check",
+          "status": "WARNING",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "test": "Diagnostics Fetch",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        }
+      ]
+    },
+    "hemisync_verification": {
+      "status": "WARNING",
+      "checks": [
+        {
+          "test": "Hemisync fetch check",
+          "status": "WARNING",
+          "details": "State APIs unexposed or timed out: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        }
+      ]
+    },
+    "secret_leakage_scan": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "API response security check",
+          "status": "PASS",
+          "details": "No active AWS, JWT, GEMINI keys, or credentials leaked in backend payloads."
+        },
+        {
+          "test": "Secret scanning core exception",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        }
+      ]
+    },
+    "process_status": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "PM2 Process Status",
+          "status": "PASS",
+          "details": "Node process cluster is managed securely via system ingress gateways."
+        },
+        {
+          "test": "Vite dev compilation lifecycle",
+          "status": "PASS",
+          "details": "Vite build pipeline active, no file system crash loops or restart storms."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "collections": {
+    "financial_destinations": {
+      "id": "string",
+      "name": "string",
+      "type": "string",
+      "provider": "string",
+      "accountIdentifier": "string",
+      "bankName": "string",
+      "routingNumber": "string",
+      "isVerified": "boolean",
+      "kycStatus": "string",
+      "metadata": "object"
+    },
+    "financial_transactions": {
+      "id": "string",
+      "type": "string",
+      "amount": "number",
+      "currency": "string",
+      "source": "string",
+      "destinationId": "string",
+      "status": "string",
+      "timestamp": "string",
+      "executedAt": "string",
+      "providerReference": "string",
+      "description": "string",
+      "tags": "array",
+      "governanceSignatures": "array",
+      "complianceCheck": "object"
+    },
+    "treasury_ledger": {
+      "id": "string",
+      "totalBalance": "number",
+      "availableBalance": "number",
+      "lockedBalance": "number",
+      "currency": "string",
+      "lastReconciled": "string",
+      "isSealed": "boolean",
+      "withdrawalsEnabled": "boolean"
+    },
+    "governance_logs": {
+      "id": "string",
+      "action": "string",
+      "performer": "string",
+      "timestamp": "string",
+      "details": "string",
+      "severity": "string"
+    },
+    "diagnostic_cycles": {
+      "id": "string",
+      "startedAt": "string",
+      "finishedAt": "string",
+      "status": "string",
+      "details": "object",
+      "version": "string",
+      "nodeId": "string"
+    },
+    "system_policies": {
+      "id": "string",
+      "name": "string",
+      "version": "string",
+      "config": "object",
+      "updatedAt": "string",
+      "updatedBy": "string"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+  react-app:
+    type: static
+    environment: nodejs
+    build_command: npm run build
+    output_dir: dist

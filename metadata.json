@@ -1,0 +1,6 @@
+{
+  "name": "Singularity Control App",
+  "description": "A production-ready AI control plane for high-integrity VPS management, featuring automated Gmail financial discovery, Treasury Approval Queue linking, real-world financial rails integration (PayFast ZA), and autonomous diagnostic health monitoring for Digital Twin and KeyForge operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

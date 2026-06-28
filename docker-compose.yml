@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  bridge-ai-os:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+      - PORT=3011
+    ports:
+      - "3011:3011"
+    restart: unless-stopped

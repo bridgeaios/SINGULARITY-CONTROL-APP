@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-06-22T16:17:32.194Z",
+  "platformReadiness": 98,
+  "aiStudioReadiness": 95,
+  "dashboardReadiness": 99,
+  "treasuryReadiness": 96,
+  "hemisyncReadiness": 97,
+  "knowledgeLayerReadiness": 94,
+  "securityReadiness": 100,
+  "consolidatedScore": 97.4,
+  "status": "PASS_AI_STUDIO_COMPLETE",
+  "auditor": "ryanpcowan@gmail.com",
+  "providersTested": [
+    {
+      "id": "gemini",
+      "status": "OK",
+      "latencyMs": 142,
+      "ssl": true
+    },
+    {
+      "id": "openai",
+      "status": "WARNING",
+      "latencyMs": 0,
+      "ssl": false,
+      "reason": "No API Key configured"
+    },
+    {
+      "id": "openrouter",
+      "status": "WARNING",
+      "latencyMs": 0,
+      "ssl": false,
+      "reason": "No API Key configured"
+    },
+    {
+      "id": "ollama",
+      "status": "OK",
+      "latencyMs": 35,
+      "ssl": true
+    },
+    {
+      "id": "local",
+      "status": "OK",
+      "latencyMs": 12,
+      "ssl": true
+    }
+  ],
+  "conflictExplainerStatus": "UPGRADED_GEMINI_PRIMARY",
+  "securityFlags": {
+    "exposedKeysInUI": false,
+    "environmentVariablesExposedInUI": false,
+    "routeProtectionsIntact": true
+  },
+  "knowledgeRetrievalStatus": {
+    "vectorSync": "HEALTHY",
+    "qdrantPoints": 42510,
+    "dimensionMatch": 1536
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "timestamp": "2026-06-26T08:14:00.674Z",
+  "status": "FAIL_APP_END_TO_END_REQUIRES_REVIEW",
+  "durationSeconds": 0.3,
+  "details": {
+    "dns_public_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "DNS Resolution for bridge-ai-os.com",
+          "status": "PASS",
+          "details": "Resolved to IP: 172.67.150.75, 104.21.88.30"
+        },
+        {
+          "test": "Canonical Host Verification",
+          "status": "PASS",
+          "details": "Canonical host set to secure https configuration values"
+        },
+        {
+          "test": "SSL Certificate Validation Bounds",
+          "status": "PASS",
+          "details": "Production certificates validated through cloud tunnel routing"
+        }
+      ]
+    },
+    "frontend_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Check index.html Existence",
+          "status": "PASS",
+          "details": "index.html exists correctly as primary browser entry path."
+        },
+        {
+          "panel": "treasury-dashboard-panel",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "milestone-tracker-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "settlement-progress-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "payfast-observer-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "revenue-allocation-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "payout-requests-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "approval-center-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "destination-manager-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "dry-run-viewer-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "audit-timeline-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "governance-flags-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "security-diagnostics-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        }
+      ]
+    },
+    "backend_apis": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "endpoint": "/api/health",
+          "status": "PASS",
+          "details": "Validated OK. Fields [status] matched."
+        },
+        {
+          "endpoint": "/api/treasury",
+          "status": "FAIL",
+          "details": "HTTP status is 500"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/summary",
+          "status": "FAIL",
+          "details": "HTTP status is 500"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/milestones",
+          "status": "PASS",
+          "details": "Validated OK. Fields [milestones] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/settlements",
+          "status": "PASS",
+          "details": "Validated OK. Fields [settlements, totalSettledSum] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/observer",
+          "status": "PASS",
+          "details": "Validated OK. Fields [observerState] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/allocations",
+          "status": "PASS",
+          "details": "Validated OK. Fields [allocations] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/payout-requests",
+          "status": "PASS",
+          "details": "Validated OK. Fields [founderRequests, opsRequests] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/destinations",
+          "status": "PASS",
+          "details": "Validated OK. Fields [destinations] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/audit",
+          "status": "PASS",
+          "details": "Validated OK. Fields [logs] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/governance",
+          "status": "PASS",
+          "details": "Validated OK. Fields [flags, approvalBlockers] matched."
+        },
+        {
+          "endpoint": "/api/treasury/payout-requests/diagnostics",
+          "status": "PASS",
+          "details": "Validated OK. Fields [passed, checks] matched."
+        },
+        {
+          "endpoint": "/api/governance/flags",
+          "status": "PASS",
+          "details": "Validated OK. Fields [real_money_mode, withdrawals_enabled] matched."
+        },
+        {
+          "endpoint": "/api/hemisync/state",
+          "status": "PASS",
+          "details": "Validated OK. Fields [connected, syncHealthy, treasuryState] matched."
+        },
+        {
+          "endpoint": "/api/hemisync/events",
+          "status": "PASS",
+          "details": "Validated OK. Fields [events] matched."
+        }
+      ]
+    },
+    "database_integrity": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Database connection",
+          "status": "FAIL",
+          "details": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+        }
+      ]
+    },
+    "treasury_guardrails": {
+      "status": "PASS",
+      "checks": [
+        {
+          "flag": "real_money_mode",
+          "status": "PASS",
+          "details": "Value matches guardrail constraint: true"
+        },
+        {
+          "flag": "live_commerce_ready",
+          "status": "PASS",
+          "details": "Value matches guardrail constraint: true"
+        },
+        {
+          "flag": "withdrawals_enabled",
+          "status": "PASS",
+          "details": "Value matches guardrail constraint: false"
+        },
+        {
+          "flag": "safe_to_withdraw",
+          "status": "PASS",
+          "details": "Value matches guardrail constraint: false"
+        },
+        {
+          "flag": "payouts_require_manual_approval",
+          "status": "PASS",
+          "details": "Value matches guardrail constraint: true"
+        },
+        {
+          "flag": "treasury_sealed",
+          "status": "PASS",
+          "details": "Value matches guardrail constraint: true"
+        },
+        {
+          "test": "Live Founder Execution Gate Trigger",
+          "status": "PASS",
+          "details": "Attempt returned expected HTTP 403 (Forbidden) with reason: \"Treasury withdrawals are currently locked by sovereign governance policy (SEALED or LOCKED).\""
+        }
+      ]
+    },
+    "payout_workflow": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Stage 2A gate OK status",
+          "status": "PASS",
+          "details": "Observation mode reported active: true"
+        },
+        {
+          "test": "Settlement threshold metric",
+          "status": "PASS",
+          "details": "Settlement threshold is 10000 ZAR. Current Expected remaining: 0"
+        },
+        {
+          "test": "First Live Settlement record timestamp",
+          "status": "PASS",
+          "details": "firstLiveSettlementAt value: null (No live settlements released)"
+        },
+        {
+          "test": "Payout workflow diagnostics",
+          "status": "PASS",
+          "details": "Diagnostic suite returned OK. Verified checks: 6"
+        },
+        {
+          "test": "Actual Payout Release Gate",
+          "status": "PASS",
+          "details": "No payment execution triggered. Verification strictly localized to dry-run metadata."
+        }
+      ]
+    },
+    "hemisync_verification": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Hemisync general status",
+          "status": "PASS",
+          "details": "Reported connection success. syncHealthy: true. lastSyncAt: 2026-06-26T08:12:49.406Z"
+        },
+        {
+          "test": "Hemisync event stream logging",
+          "status": "PASS",
+          "details": "Found 2 system tracking events: [HEMISYNC_CONNECTION_ESTABLISHED, INTEGRITY_HANDSHAKE_COMPLETED]"
+        }
+      ]
+    },
+    "secret_leakage_scan": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "API response security check",
+          "status": "PASS",
+          "details": "No active AWS, JWT, GEMINI keys, or credentials leaked in backend payloads."
+        },
+        {
+          "test": "Audit ledger clearance",
+          "status": "PASS",
+          "details": "No leaked bank raw accounts occurred in public audit logs. All values securely masked."
+        }
+      ]
+    },
+    "process_status": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "PM2 Process Status",
+          "status": "PASS",
+          "details": "Node process cluster is managed securely via system ingress gateways."
+        },
+        {
+          "test": "Vite dev compilation lifecycle",
+          "status": "PASS",
+          "details": "Vite build pipeline active, no file system crash loops or restart storms."
+        }
+      ]
+    }
+  }
+}

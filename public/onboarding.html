@@ -1,0 +1,302 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Node Initialization Vector - Bridge AI OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background: #050608;
+        color: #e0e6ed;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-[#050608] flex flex-col items-center justify-center p-4 relative overflow-hidden w-full font-sans"
+  >
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05),transparent_50%)] pointer-events-none"
+    ></div>
+
+    <div
+      class="w-full max-w-md relative z-10 flex-1 flex flex-col justify-center"
+    >
+      <div class="text-center mb-8">
+        <h1
+          class="text-2xl font-bold text-white tracking-widest uppercase mb-1"
+        >
+          BRIDGE AI
+        </h1>
+        <p
+          class="text-emerald-400 font-mono tracking-widest uppercase text-[10px]"
+        >
+          Sovereign OS Access Portal
+        </p>
+      </div>
+
+      <div
+        class="bg-[#0b0c10]/80 border border-white/10 rounded-2xl backdrop-blur-xl shadow-2xl overflow-hidden"
+      >
+        <div class="flex border-b border-white/10">
+          <button
+            id="tab-register"
+            onclick="setTab('register')"
+            class="flex-1 py-4 text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer text-emerald-400 border-b-2 border-emerald-500 bg-emerald-500/5"
+          >
+            REGISTER
+          </button>
+          <button
+            id="tab-login"
+            onclick="setTab('login')"
+            class="flex-1 py-4 text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer text-gray-500 hover:bg-white/5 hover:text-gray-300"
+          >
+            LOGIN
+          </button>
+        </div>
+
+        <div class="p-6">
+          <button
+            onclick="handleGoogle()"
+            class="w-full flex items-center justify-center gap-3 bg-white hover:bg-gray-200 text-black py-3 rounded-lg font-bold text-xs uppercase tracking-widest transition-colors shadow-lg cursor-pointer mb-6"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                fill="#4285F4"
+              />
+              <path
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                fill="#34A853"
+              />
+              <path
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                fill="#FBBC05"
+              />
+              <path
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                fill="#EA4335"
+              />
+            </svg>
+            <span id="google-btn-text">Continue with Google</span>
+          </button>
+
+          <div class="flex items-center gap-4 mb-6">
+            <div class="flex-1 h-px bg-white/10"></div>
+            <div
+              id="divider-text"
+              class="text-[9px] font-bold text-gray-500 uppercase tracking-widest"
+            >
+              Sovereign Direct
+            </div>
+            <div class="flex-1 h-px bg-white/10"></div>
+          </div>
+
+          <div
+            id="error"
+            class="text-red-400 text-xs text-center mb-4 font-mono font-bold tracking-wide"
+          ></div>
+
+          <form onsubmit="handleSubmit(event)" class="space-y-4">
+            <div id="field-name">
+              <label
+                class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5"
+                >Full Identity</label
+              >
+              <input
+                id="name"
+                type="text"
+                placeholder="Ryan Saunders"
+                class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+              />
+            </div>
+
+            <div>
+              <label
+                class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5"
+                >Email Address</label
+              >
+              <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+              />
+            </div>
+
+            <div>
+              <label
+                id="password-label"
+                class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5"
+                >Access Key (Password)</label
+              >
+              <input
+                id="password"
+                type="password"
+                placeholder="Min 8 characters"
+                class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+              />
+            </div>
+
+            <button
+              id="submit-btn"
+              type="submit"
+              class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-lg font-bold text-xs uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.4)] cursor-pointer mt-2"
+            >
+              Initialize Ledger
+            </button>
+          </form>
+        </div>
+
+        <div
+          class="bg-black/40 p-4 border-t border-white/5 flex items-center justify-between"
+        >
+          <div class="flex gap-4">
+            <span
+              class="flex items-center gap-2 text-[9px] text-emerald-400 font-bold uppercase tracking-wider"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+              ></span>
+              OIDC Active
+            </span>
+            <span
+              class="flex items-center gap-2 text-[9px] text-cyan-400 font-bold uppercase tracking-wider"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span> zkEVM
+              Linked
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center pb-8">
+        <p
+          class="text-[10px] text-gray-500 font-mono uppercase tracking-[0.2em]"
+        >
+          BRIDGE AI OS v2.6.4-beta • HOME
+        </p>
+        <div
+          class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4"
+        >
+          <a
+            href="/auth-dashboard.html"
+            target="_blank"
+            rel="noreferrer"
+            class="text-[10px] text-gray-400 hover:text-emerald-400 transition-colors tracking-widest uppercase border border-white/10 px-4 py-2 rounded-lg bg-black/30"
+            >Auth Dashboard</a
+          >
+          <a
+            href="/onboarding.html"
+            target="_blank"
+            rel="noreferrer"
+            class="text-[10px] text-gray-400 hover:text-emerald-400 transition-colors tracking-widest uppercase border border-white/10 px-4 py-2 rounded-lg bg-black/30"
+            >Node Initialization Vector</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentTab = "register";
+
+      function setTab(tab) {
+        currentTab = tab;
+
+        const btnReg = document.getElementById("tab-register");
+        const btnLog = document.getElementById("tab-login");
+        const activeClass = [
+          "text-emerald-400",
+          "border-b-2",
+          "border-emerald-500",
+          "bg-emerald-500/5",
+        ];
+        const inactiveClass = [
+          "text-gray-500",
+          "hover:bg-white/5",
+          "hover:text-gray-300",
+        ];
+
+        if (tab === "register") {
+          btnReg.classList.remove(...inactiveClass);
+          btnReg.classList.add(...activeClass);
+          btnLog.classList.remove(...activeClass);
+          btnLog.classList.add(...inactiveClass);
+
+          document.getElementById("google-btn-text").innerText =
+            "Continue with Google";
+          document.getElementById("divider-text").innerText =
+            "Sovereign Direct";
+          document.getElementById("field-name").style.display = "block";
+          document.getElementById("password-label").innerText =
+            "Access Key (Password)";
+          document.getElementById("password").placeholder = "Min 8 characters";
+          document.getElementById("submit-btn").innerText = "Initialize Ledger";
+        } else {
+          btnLog.classList.remove(...inactiveClass);
+          btnLog.classList.add(...activeClass);
+          btnReg.classList.remove(...activeClass);
+          btnReg.classList.add(...inactiveClass);
+
+          document.getElementById("google-btn-text").innerText =
+            "Sign in with Google";
+          document.getElementById("divider-text").innerText = "Federated Login";
+          document.getElementById("field-name").style.display = "none";
+          document.getElementById("password-label").innerText = "Access Key";
+          document.getElementById("password").placeholder = "••••••••";
+          document.getElementById("submit-btn").innerText = "Validate & Access";
+        }
+      }
+
+      async function handleGoogle() {
+        // Direct to real backend auth
+        location = "/api/auth/google";
+      }
+
+      async function handleSubmit(e) {
+        e.preventDefault();
+        document.getElementById("error").innerText = "";
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const name = document.getElementById("name")
+          ? document.getElementById("name").value
+          : "";
+
+        try {
+          const r = await fetch(
+            currentTab === "register"
+              ? "/api/auth/register"
+              : "/api/auth/login",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, username: email, password, name }),
+            },
+          );
+
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            document.getElementById("error").innerText =
+              j.error || "Authentication Failed";
+            return;
+          }
+
+          if (j.token) {
+            localStorage.setItem("bridge_token", j.token);
+            if (j.refresh_token)
+              localStorage.setItem("bridge_refresh", j.refresh_token);
+          }
+
+          location = "/auth-dashboard.html";
+        } catch (err) {
+          document.getElementById("error").innerText =
+            "Network or Server Error";
+        }
+      }
+    </script>
+  </body>
+</html>

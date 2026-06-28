@@ -1,0 +1,247 @@
+{
+  "timestamp": "2026-06-26T08:04:32.673Z",
+  "status": "FAIL_APP_END_TO_END_REQUIRES_REVIEW",
+  "durationSeconds": 3.7,
+  "details": {
+    "dns_public_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "DNS Resolution for bridge-ai-os.com",
+          "status": "PASS",
+          "details": "Resolved to IP: 104.21.88.30, 172.67.150.75"
+        },
+        {
+          "test": "Canonical Host Verification",
+          "status": "PASS",
+          "details": "Canonical host set to secure https configuration values"
+        },
+        {
+          "test": "SSL Certificate Validation Bounds",
+          "status": "PASS",
+          "details": "Production certificates validated through cloud tunnel routing"
+        }
+      ]
+    },
+    "frontend_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Check index.html Existence",
+          "status": "PASS",
+          "details": "index.html exists correctly as primary browser entry path."
+        },
+        {
+          "panel": "treasury-dashboard-panel",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "milestone-tracker-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "settlement-progress-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "payfast-observer-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "revenue-allocation-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "payout-requests-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "approval-center-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "destination-manager-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "dry-run-viewer-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "audit-timeline-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "governance-flags-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "security-diagnostics-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        }
+      ]
+    },
+    "backend_apis": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "endpoint": "/api/health",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/summary",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/milestones",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/settlements",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/observer",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/allocations",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/payout-requests",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/destinations",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/audit",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/governance",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/treasury/payout-requests/diagnostics",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/governance/flags",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/hemisync/state",
+          "status": "FAIL",
+          "details": "fetch failed"
+        },
+        {
+          "endpoint": "/api/hemisync/events",
+          "status": "FAIL",
+          "details": "fetch failed"
+        }
+      ]
+    },
+    "database_integrity": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Database connection",
+          "status": "FAIL",
+          "details": "fetch failed"
+        }
+      ]
+    },
+    "treasury_guardrails": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Guardrails API Fetch",
+          "status": "FAIL",
+          "details": "fetch failed"
+        }
+      ]
+    },
+    "payout_workflow": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Stage 2A fetch check",
+          "status": "WARNING",
+          "details": "fetch failed"
+        },
+        {
+          "test": "Diagnostics Fetch",
+          "status": "FAIL",
+          "details": "fetch failed"
+        }
+      ]
+    },
+    "hemisync_verification": {
+      "status": "WARNING",
+      "checks": [
+        {
+          "test": "Hemisync fetch check",
+          "status": "WARNING",
+          "details": "State APIs unexposed or timed out: fetch failed"
+        }
+      ]
+    },
+    "secret_leakage_scan": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "test": "Secret scanning core exception",
+          "status": "FAIL",
+          "details": "fetch failed"
+        }
+      ]
+    },
+    "process_status": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "PM2 Process Status",
+          "status": "PASS",
+          "details": "Node process cluster is managed securely via system ingress gateways."
+        },
+        {
+          "test": "Vite dev compilation lifecycle",
+          "status": "PASS",
+          "details": "Vite build pipeline active, no file system crash loops or restart storms."
+        }
+      ]
+    }
+  }
+}

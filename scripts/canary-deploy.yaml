@@ -1,0 +1,33 @@
+version: "3.9"
+services:
+  cp-treasury-canary:
+    image: sovereign-node/copilot:v3.4.2
+    environment:
+      - COPILOT_ID=cp-treasury
+      - COPILOT_MODE=CANARY
+      - BURN_CAP_ENFORCED=1750
+      - REQUIRE_AURORA_OVERSIGHT=true
+    networks:
+      - sovereign-net
+    depends_on:
+      - audit-ledger
+
+  cp-ops-canary:
+    image: sovereign-node/copilot:v3.4.2
+    environment:
+      - COPILOT_ID=cp-ops
+      - COPILOT_MODE=CANARY
+      - HEMISYNC_OBSERVE_ONLY=true
+    networks:
+      - sovereign-net
+    depends_on:
+      - audit-ledger
+
+  audit-ledger:
+    image: sovereign-node/merkle-ledger:v3.4.2
+    networks:
+      - sovereign-net
+
+networks:
+  sovereign-net:
+    driver: bridge

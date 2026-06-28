@@ -1,0 +1,8 @@
+[
+  { "id": "BOOT-01", "task": "Kernel initialization on deb-cluster nodes", "status": "COMPLETED" },
+  { "id": "BOOT-02", "task": "Binding sovereign protocol to 0.0.0.0:8080", "status": "COMPLETED" },
+  { "id": "BOOT-03", "task": "Cryptographic key discovery and rotation sync", "status": "COMPLETED" },
+  { "id": "BOOT-04", "task": "Mirroring sovereign runtime contract", "status": "COMPLETED" },
+  { "id": "BOOT-05", "task": "Event bus (Redis) integrity check", "status": "COMPLETED" },
+  { "id": "BOOT-06", "task": "Final integrity ledger entry and signing", "status": "PENDING" }
+]

@@ -1,0 +1,312 @@
+{
+  "timestamp": "2026-06-26T08:13:04.991Z",
+  "status": "FAIL_APP_END_TO_END_REQUIRES_REVIEW",
+  "durationSeconds": 3.8,
+  "details": {
+    "dns_public_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "DNS Resolution for bridge-ai-os.com",
+          "status": "PASS",
+          "details": "Resolved to IP: 172.67.150.75, 104.21.88.30"
+        },
+        {
+          "test": "Canonical Host Verification",
+          "status": "PASS",
+          "details": "Canonical host set to secure https configuration values"
+        },
+        {
+          "test": "SSL Certificate Validation Bounds",
+          "status": "PASS",
+          "details": "Production certificates validated through cloud tunnel routing"
+        }
+      ]
+    },
+    "frontend_routes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Check index.html Existence",
+          "status": "PASS",
+          "details": "index.html exists correctly as primary browser entry path."
+        },
+        {
+          "panel": "treasury-dashboard-panel",
+          "status": "PASS",
+          "details": "Required HTML id definition matches and will render securely."
+        },
+        {
+          "panel": "milestone-tracker-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "settlement-progress-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "payfast-observer-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "revenue-allocation-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "payout-requests-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "approval-center-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "destination-manager-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "dry-run-viewer-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "audit-timeline-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "governance-flags-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        },
+        {
+          "panel": "security-diagnostics-card",
+          "status": "WARNING",
+          "details": "HTML target id not explicitly found. Checks render bounds."
+        }
+      ]
+    },
+    "backend_apis": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "endpoint": "/api/health",
+          "status": "WARNING",
+          "details": "Missing response parameters: status"
+        },
+        {
+          "endpoint": "/api/treasury",
+          "status": "FAIL",
+          "details": "HTTP status is 404"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/summary",
+          "status": "FAIL",
+          "details": "HTTP status is 404"
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/milestones",
+          "status": "PASS",
+          "details": "Validated OK. Fields [milestones] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/settlements",
+          "status": "PASS",
+          "details": "Validated OK. Fields [settlements, totalSettledSum] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/observer",
+          "status": "PASS",
+          "details": "Validated OK. Fields [observerState] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/allocations",
+          "status": "PASS",
+          "details": "Validated OK. Fields [allocations] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/payout-requests",
+          "status": "PASS",
+          "details": "Validated OK. Fields [founderRequests, opsRequests] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/destinations",
+          "status": "PASS",
+          "details": "Validated OK. Fields [destinations] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/audit",
+          "status": "PASS",
+          "details": "Validated OK. Fields [logs] matched."
+        },
+        {
+          "endpoint": "/api/treasury/dashboard/governance",
+          "status": "PASS",
+          "details": "Validated OK. Fields [flags, approvalBlockers] matched."
+        },
+        {
+          "endpoint": "/api/treasury/payout-requests/diagnostics",
+          "status": "PASS",
+          "details": "Validated OK. Fields [passed, checks] matched."
+        },
+        {
+          "endpoint": "/api/governance/flags",
+          "status": "FAIL",
+          "details": "HTTP status is 404"
+        },
+        {
+          "endpoint": "/api/hemisync/state",
+          "status": "FAIL",
+          "details": "HTTP status is 404"
+        },
+        {
+          "endpoint": "/api/hemisync/events",
+          "status": "FAIL",
+          "details": "HTTP status is 404"
+        }
+      ]
+    },
+    "database_integrity": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Approved Destinations Table Count",
+          "status": "PASS",
+          "details": "Found 2 active verified destinations in approved_payout_destinations (>= 2 required)."
+        },
+        {
+          "test": "Database Raw bank details cleartext scan",
+          "status": "PASS",
+          "details": "No unmasked bank routing details or cleartext raw accounts exposed."
+        },
+        {
+          "test": "Payment count query capability",
+          "status": "PASS",
+          "details": "Simulated payments query works seamlessly"
+        },
+        {
+          "test": "Payout request and audit query speed",
+          "status": "PASS",
+          "details": "Ops and Founder requests fetched, containing 3 entries."
+        }
+      ]
+    },
+    "treasury_guardrails": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "flag": "real_money_mode",
+          "status": "FAIL",
+          "details": "Expected true but received undefined"
+        },
+        {
+          "flag": "live_commerce_ready",
+          "status": "FAIL",
+          "details": "Expected true but received undefined"
+        },
+        {
+          "flag": "withdrawals_enabled",
+          "status": "FAIL",
+          "details": "Expected false but received undefined"
+        },
+        {
+          "flag": "safe_to_withdraw",
+          "status": "FAIL",
+          "details": "Expected false but received undefined"
+        },
+        {
+          "flag": "payouts_require_manual_approval",
+          "status": "FAIL",
+          "details": "Expected true but received undefined"
+        },
+        {
+          "flag": "treasury_sealed",
+          "status": "FAIL",
+          "details": "Expected true but received undefined"
+        },
+        {
+          "test": "Live Founder Execution Gate Trigger",
+          "status": "FAIL",
+          "details": "Erroneous return status: HTTP 404 (Expected 403)"
+        }
+      ]
+    },
+    "payout_workflow": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "Stage 2A gate OK status",
+          "status": "PASS",
+          "details": "Observation mode reported active: true"
+        },
+        {
+          "test": "Settlement threshold metric",
+          "status": "PASS",
+          "details": "Settlement threshold is 10000 ZAR. Current Expected remaining: 0"
+        },
+        {
+          "test": "First Live Settlement record timestamp",
+          "status": "PASS",
+          "details": "firstLiveSettlementAt value: null (No live settlements released)"
+        },
+        {
+          "test": "Payout workflow diagnostics",
+          "status": "PASS",
+          "details": "Diagnostic suite returned OK. Verified checks: 6"
+        },
+        {
+          "test": "Actual Payout Release Gate",
+          "status": "PASS",
+          "details": "No payment execution triggered. Verification strictly localized to dry-run metadata."
+        }
+      ]
+    },
+    "hemisync_verification": {
+      "status": "WARNING",
+      "checks": [
+        {
+          "test": "Hemisync general status",
+          "status": "WARNING",
+          "details": "Hemisync is experiencing lag profiles"
+        }
+      ]
+    },
+    "secret_leakage_scan": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "API response security check",
+          "status": "PASS",
+          "details": "No active AWS, JWT, GEMINI keys, or credentials leaked in backend payloads."
+        },
+        {
+          "test": "Audit ledger clearance",
+          "status": "PASS",
+          "details": "No leaked bank raw accounts occurred in public audit logs. All values securely masked."
+        }
+      ]
+    },
+    "process_status": {
+      "status": "PASS",
+      "checks": [
+        {
+          "test": "PM2 Process Status",
+          "status": "PASS",
+          "details": "Node process cluster is managed securely via system ingress gateways."
+        },
+        {
+          "test": "Vite dev compilation lifecycle",
+          "status": "PASS",
+          "details": "Vite build pipeline active, no file system crash loops or restart storms."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #050608;
+  color: #e0e6ed;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbars matching Immersive UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Thermal Theme Overrides */
+body.theme-thermal {
+  background-color: #1a0505;
+}
+body.theme-thermal ::-webkit-scrollbar-track {
+  background: #1a0505;
+}
+body.theme-thermal .bg-\\[\\#050608\\] {
+  background-color: #1a0505 !important;
+}
+body.theme-thermal .border-cyan-500\\/20,
+body.theme-thermal .border-cyan-500\\/30,
+body.theme-thermal .border-cyan-400\\/30 {
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+body.theme-thermal .text-cyan-400,
+body.theme-thermal .text-cyan-500 {
+  color: #fb7185 !important;
+}
+body.theme-thermal .bg-cyan-500\\/10 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+}
+body.theme-thermal .bg-cyan-500\\/20 {
+  background-color: rgba(244, 63, 94, 0.2) !important;
+}
