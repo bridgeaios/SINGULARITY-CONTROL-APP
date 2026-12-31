@@ -8,6 +8,8 @@ vi.mock("firebase-admin/auth", () => ({ getAuth: () => ({ verifyIdToken }) }));
 import { authMiddleware, requireRole } from "../../server/middleware/auth.js";
 import { resolveRole } from "../../server/services/firebaseIdentity.js";
 import authRoutes from "../../server/routes/auth.js";
+import auditRoutes from "../../server/routes/audit.js";
+import gitRoutes from "../../server/routes/git.js";
 import telemetryRoutes from "../../server/routes/telemetry.js";
 import treasuryRoutes from "../../server/routes/treasury.js";
 import { alertRules, db_treasury_ledger } from "../../server/state/index.js";
@@ -19,6 +21,8 @@ app.get("/owner-only", authMiddleware, requireRole(["Owner"]), (req: any, res) =
   res.json(req.user),
 );
 app.use("/auth", authRoutes);
+app.use("/audit", auditRoutes);
+app.use("/git", gitRoutes);
 app.use("/telemetry", telemetryRoutes);
 app.use("/treasury", treasuryRoutes);
 
@@ -114,6 +118,26 @@ describe("sign-in routes", () => {
 });
 
 describe("protected actions", () => {
+  it.each(["/git/generate-commit", "/telemetry/summarize"])(
+    "%s needs more than a Viewer sign-in",
+    async (url) => {
+      expect((await request(app).post(url)).status).toBe(401);
+      signedInAs("someone@example.com");
+      const res = await request(app).post(url).set("Authorization", "Bearer t");
+      expect(res.status).toBe(403);
+    },
+  );
+
+  it("only signed-in users can append audit events", async () => {
+    expect((await request(app).post("/audit/event").send({})).status).toBe(401);
+    signedInAs("someone@example.com");
+    const res = await request(app)
+      .post("/audit/event")
+      .set("Authorization", "Bearer t")
+      .send({ action: "TEST" });
+    expect(res.status).toBe(200);
+  });
+
   it("does not change treasury or alert state for anonymous callers", async () => {
     const threshold = alertRules[0].threshold;
     expect((await request(app).post("/treasury/unseal")).status).toBe(401);

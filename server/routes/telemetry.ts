@@ -93,7 +93,7 @@ router.post(
 );
 
 // AI Telemetry Summary: Call Google Gemini endpoint
-router.post("/summarize", async (req, res) => {
+router.post("/summarize", authMiddleware, requireRole(["Owner", "Admin", "Editor"]), async (req, res) => {
   const queryPrompt = `Analyze the following 15-minute time series telemetry dataset from the Bridge AI Operating System Cluster. 
 Metrics variables list:
 - CPU Usage series fluctuates around ${vpsState.systemMetrics.cpuUsage}%

@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { authMiddleware } from "../middleware/auth.js";
 import { MerkleAuditService } from "../services/merkleAudit.js";
 
 const router = Router();
@@ -17,7 +18,7 @@ router.get("/proof/:hash", (req, res) => {
   res.json(proof);
 });
 
-router.post("/event", (req, res) => {
+router.post("/event", authMiddleware, (req, res) => {
   const { action } = req.body;
   const leaf = MerkleAuditService.appendEvent(action || "generic_audit");
   res.json(leaf);
