@@ -1,62 +1,37 @@
 import { Request, Response, NextFunction } from "express";
-import { IdentityService, IdentityToken } from "../services/identity.js";
+import { Role, verifyFirebaseToken } from "../services/firebaseIdentity.js";
 
 export interface AuthenticatedRequest extends Request {
   user?: {
+    uid: string;
     email: string;
-    role: "Owner" | "Admin" | "Editor" | "Viewer";
-    jti?: string;
+    role: Role;
   };
 }
 
-export const authMiddleware = (
+/**
+ * Requires a verified Firebase ID token. There is deliberately no fallback
+ * identity and no environment switch that turns this off.
+ */
+export const authMiddleware = async (
   req: AuthenticatedRequest,
   res: Response,
   next: NextFunction,
 ) => {
-  const authHeader = req.headers.authorization;
-  let token: IdentityToken | null = null;
+  const match = /^Bearer (\S+)$/i.exec(req.headers.authorization || "");
+  const identity = match ? await verifyFirebaseToken(match[1]) : null;
 
-  if (authHeader && authHeader.startsWith("Bearer ")) {
-    const tokenStr = authHeader.split(" ")[1];
-    token = IdentityService.verifyToken(tokenStr);
+  if (!identity) {
+    return res.status(401).json({
+      error: "UNAUTHORIZED: Sign in required",
+    });
   }
 
-  // Simulation fallback: If x-user-email is present, we auto-generate a token if missing
-  // This maintains compatibility with the existing UI but enforces the "Depth" audit
-  if (!token) {
-    const email =
-      (req.headers["x-user-email"] as string) || "ryanpcowan@gmail.com";
-    const role =
-      (req.headers["x-user-role"] as "Owner" | "Admin" | "Editor" | "Viewer") ||
-      "Owner";
-
-    // In a real sovereign state, we'd reject here.
-    // For this depth pass, we generate a traceably valid session.
-    const mockToken = IdentityService.generateToken(email, role);
-    token = IdentityService.verifyToken(mockToken);
-
-    // Attach the generated token to the response header for the client to capture
-    res.setHeader("X-Sovereign-Token", mockToken);
-  }
-
-  if (token) {
-    req.user = {
-      email: token.email,
-      role: token.role as any,
-      jti: token.jti,
-    };
-    return next();
-  }
-
-  return res.status(401).json({
-    error: "UNAUTHORIZED: Deterministic Identity Verification Failed",
-  });
+  req.user = identity;
+  next();
 };
 
-export const requireRole = (
-  roles: ("Owner" | "Admin" | "Editor" | "Viewer")[],
-) => {
+export const requireRole = (roles: Role[]) => {
   return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({

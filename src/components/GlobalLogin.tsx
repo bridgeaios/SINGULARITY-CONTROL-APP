@@ -37,8 +37,10 @@ export default function GlobalLogin({ onLogin }: GlobalLoginProps) {
         }),
       });
 
-      const data = await r.json();
-      if (data.token) localStorage.setItem("bridge_token", data.token);
+      if (!r.ok) {
+        const data = await r.json().catch(() => ({}));
+        throw new Error(data.error || "Sign-in was rejected by the server");
+      }
 
       onLogin({
         id: user.uid,
@@ -87,17 +89,13 @@ export default function GlobalLogin({ onLogin }: GlobalLoginProps) {
       const r = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, name, token }),
+        body: JSON.stringify({ email, name, token }),
       });
 
-      const data = await r.json();
       if (!r.ok) {
+        const data = await r.json().catch(() => ({}));
         alert(data.error || "Authentication Failed");
         return;
-      }
-
-      if (data.token) {
-        localStorage.setItem("bridge_token", data.token);
       }
 
       onLogin({

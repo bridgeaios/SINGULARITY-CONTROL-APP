@@ -1,6 +1,8 @@
 import React from "react";
 import { ShieldAlert, Zap, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { signOut } from "firebase/auth";
+import { auth } from "./utils/firebase";
 import { useAppState } from "./hooks/useAppState";
 
 // Layout components
@@ -248,7 +250,10 @@ export default function App() {
                 <GovernanceSecurity
                   user={user}
                   onLogin={setUser}
-                  onLogout={() => setUser(null)}
+                  onLogout={async () => {
+                    await signOut(auth);
+                    setUser(null);
+                  }}
                   auditLogs={state.auditLogs}
                 />
               )}

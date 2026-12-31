@@ -18,6 +18,7 @@ import {
   governanceGuard,
   enforceEthicalCompliance,
 } from "./server/middleware/governance.js";
+import { authMiddleware, requireRole } from "./server/middleware/auth.js";
 
 // Routes
 import gitRoutes from "./server/routes/git.js";
@@ -148,7 +149,7 @@ async function startServer() {
   app.use("/api/aurora", auroraRoutes);
   app.use("/api/singularity", singularityRoutes);
 
-  app.post("/api/convergence/execute", async (req, res) => {
+  app.post("/api/convergence/execute", authMiddleware, requireRole(["Owner", "Admin"]), async (req, res) => {
     try {
       const { ConvergenceService } =
         await import("./server/services/convergence.js");
@@ -206,8 +207,8 @@ async function startServer() {
     }
   });
 
-  // Support direct CLI curl requests for Twins weight & status updates
-  app.patch("/api/v1/twins/:id", (req, res) => {
+  // Supports CLI requests (with a Bearer token) for Twins weight & status updates
+  app.patch("/api/v1/twins/:id", authMiddleware, requireRole(["Owner", "Admin"]), (req, res) => {
     const { id } = req.params;
     const { status, decisionWeight } = req.body;
     const twin = vpsState.twins.find((t) => t.id === id);

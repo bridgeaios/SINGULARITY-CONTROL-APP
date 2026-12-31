@@ -51,7 +51,7 @@ router.post(
 );
 
 // AI-Generated Commit message and Branch name from code drift
-router.post("/generate-commit", async (req, res) => {
+router.post("/generate-commit", authMiddleware, requireRole(["Owner", "Admin", "Editor"]), async (req, res) => {
   const prompt = `Analyze the current uncommitted file overrides on our production VPS directory:
 ${JSON.stringify(vpsState.driftFiles)}
 
