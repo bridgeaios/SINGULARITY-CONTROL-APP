@@ -6,6 +6,11 @@ import {
   activeAlertsLog,
   logAudit,
 } from "../state/index.js";
+import {
+  authMiddleware,
+  requireRole,
+  AuthenticatedRequest,
+} from "../middleware/auth.js";
 import { AIGateway } from "../services/llmGateway.js";
 import { getRuntimeSummary } from "../engines/systemReadinessEngine.js";
 
@@ -60,28 +65,32 @@ router.get("/query", (req, res) => {
 });
 
 // Configure alerts threshold and enable state
-router.post("/alert-rules", (req, res) => {
-  const { ruleId, enabled, threshold } = req.body;
-  const userEmail = "ryanpcowan@gmail.com";
-  const userRole = "Owner";
+router.post(
+  "/alert-rules",
+  authMiddleware,
+  requireRole(["Owner", "Admin"]),
+  (req: AuthenticatedRequest, res) => {
+    const { ruleId, enabled, threshold } = req.body;
+    const { email: userEmail, role: userRole } = req.user!;
 
-  const rule = alertRules.find((r) => r.id === ruleId);
-  if (!rule) {
-    res.status(404).json({ error: "Alert rule not found" });
-    return;
-  }
+    const rule = alertRules.find((r) => r.id === ruleId);
+    if (!rule) {
+      res.status(404).json({ error: "Alert rule not found" });
+      return;
+    }
 
-  if (enabled !== undefined) rule.enabled = enabled;
-  if (threshold !== undefined) rule.threshold = parseFloat(threshold);
+    if (enabled !== undefined) rule.enabled = enabled;
+    if (threshold !== undefined) rule.threshold = parseFloat(threshold);
 
-  logAudit(
-    userEmail,
-    userRole,
-    "Alert Rule Configuration Modified",
-    `Configured threshold filter values for rule "${rule.displayName}" to ${rule.threshold}`,
-  );
-  res.json({ success: true, rules: alertRules });
-});
+    logAudit(
+      userEmail,
+      userRole,
+      "Alert Rule Configuration Modified",
+      `Configured threshold filter values for rule "${rule.displayName}" to ${rule.threshold}`,
+    );
+    res.json({ success: true, rules: alertRules });
+  },
+);
 
 // AI Telemetry Summary: Call Google Gemini endpoint
 router.post("/summarize", async (req, res) => {

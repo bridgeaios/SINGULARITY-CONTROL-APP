@@ -1,48 +1,29 @@
-import { Router } from "express";
+import { Router, Request, Response } from "express";
 import { MerkleAuditService } from "../services/merkleAudit.js";
+import { verifyFirebaseToken } from "../services/firebaseIdentity.js";
+import { authMiddleware, AuthenticatedRequest } from "../middleware/auth.js";
 
 const router = Router();
 
-router.post("/register", (req, res) => {
-  const { email, name, token, password, isGoogle } = req.body;
-  if (!email) {
-    return res.status(400).json({ error: "Email is required" });
-  }
+// Firebase checks the password or Google sign-in in the browser; the client
+// then sends the resulting ID token here, and only that token is trusted.
+const signIn =
+  (event: "REGISTER" | "LOGIN") => async (req: Request, res: Response) => {
+    const identity = await verifyFirebaseToken(req.body?.token);
+    if (!identity) {
+      return res.status(401).json({ error: "Invalid or missing sign-in token" });
+    }
 
-  // Anchor into Merkle Tree
-  const leaf = MerkleAuditService.appendEvent("REGISTER");
+    const audit = MerkleAuditService.appendEvent(event);
+    res.json({
+      success: true,
+      user: { email: identity.email, role: identity.role },
+      audit,
+    });
+  };
 
-  res.json({
-    success: true,
-    token: token || `sovereign_token_${Date.now()}`,
-    user: {
-      email,
-      name,
-      role: email === "ryanpcowan@gmail.com" ? "Superadmin" : "User",
-    },
-    audit: leaf,
-  });
-});
-
-router.post("/login", (req, res) => {
-  const { email, token, password, isGoogle } = req.body;
-  if (!email) {
-    return res.status(400).json({ error: "Email is required" });
-  }
-
-  // Anchor into Merkle Tree
-  const leaf = MerkleAuditService.appendEvent("LOGIN");
-
-  res.json({
-    success: true,
-    token: token || `sovereign_token_${Date.now()}`,
-    user: {
-      email,
-      role: email === "ryanpcowan@gmail.com" ? "Superadmin" : "User",
-    },
-    audit: leaf,
-  });
-});
+router.post("/register", signIn("REGISTER"));
+router.post("/login", signIn("LOGIN"));
 
 router.post("/logout", (req, res) => {
   // Anchor into Merkle Tree
@@ -54,22 +35,14 @@ router.post("/logout", (req, res) => {
   });
 });
 
-// Mock/Simulated OAuth endpoints for Google (Legacy fallback)
+// Old links land on the app, where the real Google sign-in happens.
 router.get("/google", (req, res) => {
-  res.redirect("/api/auth/google/callback");
-});
-
-router.get("/google/callback", (req, res) => {
-  const leaf = MerkleAuditService.appendEvent("LOGIN_GOOGLE");
-  res.cookie("bridge_token", `sovereign_token_google_${Date.now()}`, {
-    httpOnly: false,
-  });
   res.redirect("/");
 });
 
-router.get("/verify", (req, res) => {
+router.get("/verify", authMiddleware, (req: AuthenticatedRequest, res) => {
   const leaf = MerkleAuditService.appendEvent("VERIFY");
-  res.json({ success: true, valid: true, audit: leaf });
+  res.json({ success: true, valid: true, user: req.user, audit: leaf });
 });
 
 export default router;

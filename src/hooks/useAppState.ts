@@ -628,20 +628,8 @@ export function useAppState() {
   };
 
   useEffect(() => {
-    // Check for cookie or localstorage token
-    const token =
-      localStorage.getItem("bridge_token") ||
-      document.cookie
-        .split("; ")
-        .find((row) => row.startsWith("bridge_token="))
-        ?.split("=")[1];
-    if (token) {
-      setUser({
-        email: "ryanpcowan@gmail.com",
-        name: "Ryan Cowan",
-        role: "Superadmin",
-      } as any);
-    }
+    // Left over from the old login, which treated any stored value as an owner
+    localStorage.removeItem("bridge_token");
 
     fetchState();
     fetchSystemConfig();
